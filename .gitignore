@@ -1,0 +1,11 @@
+# The past contest papers belong to their publisher: they stay on this computer.
+*.pdf
+
+# Rebuilt or reinstalled at any time.
+node_modules/
+kangaroo-app/dist/
+kangaroo-app/test-output/
+
+# System clutter.
+.DS_Store
+Thumbs.db

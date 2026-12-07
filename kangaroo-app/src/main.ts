@@ -1,0 +1,50 @@
+import './styles/fonts.css';
+import './styles/app.css';
+import './styles/labs.css';
+
+import { load } from './core/store';
+import { applyMotionClass } from './ui/fx';
+import { mountShell, route } from './ui/shell';
+import { homePage } from './pages/home';
+import { todayPage } from './pages/today';
+import { calendarPage } from './pages/calendar';
+import { settingsPage } from './pages/settings';
+import { sprintPage } from './pages/sprint';
+import { libraryPage, soonPage } from './pages/soon';
+import { lessonPage } from './pages/lesson';
+import { practiceGym, freeSession } from './pages/practice';
+import { errorsPage, errorReview } from './pages/errors';
+import { mockPage, mockReview } from './pages/mock';
+import { papersList, paperPage } from './pages/papers';
+import { labsHub } from './labs/hub';
+import { labPage } from './labs/runner';
+
+load();
+applyMotionClass();
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', applyMotionClass);
+
+route(/^\/$/, homePage);
+route(/^\/today$/, todayPage);
+route(/^\/calendar$/, calendarPage);
+route(/^\/settings$/, settingsPage);
+route(/^\/sprint$/, sprintPage);
+route(/^\/library$/, libraryPage);
+route(/^\/labs$/, labsHub);
+route(/^\/lab\/([\w-]+)$/, labPage);
+route(/^\/practice$/, practiceGym);
+route(/^\/practice\/([\w-]+)$/, freeSession);
+route(/^\/errors$/, errorsPage);
+route(/^\/errors\/review$/, errorReview);
+route(/^\/lesson\/([\w-]+)\/(\w+)$/, lessonPage);
+route(/^\/mock\/([\w-]+)\/review$/, mockReview);
+route(/^\/mock\/([\w-]+)$/, mockPage);
+route(/^\/papers$/, papersList);
+route(/^\/papers\/(\d{4})$/, paperPage);
+route(/^\/vault$/, soonPage('Formula Vault', 'Stage 5', 'wand', ['Searchable formulas and rules, and flashcards.']));
+route(/^\/tables$/, soonPage('Tables', 'Stage 5', 'abacus', ['Times-table heatmap that remembers slow facts.', 'Squares, cubes, primes, fraction/decimal/percent, factor pairs.']));
+route(/^\/priority$/, soonPage('Priority Guide', 'Stage 5', 'flag', ['Must master, memorise, should know, low value, skip.', 'Chart of how often each topic appeared in the papers.']));
+route(/^\/progress$/, soonPage('Progress', 'Stage 5', 'trophy', ['Accuracy by topic, speed, mock-score trend, streak calendar.', 'The weakest three topics drive tomorrow.']));
+route(/^\/parent$/, soonPage('Parent corner', 'Stage 5', 'backpack', ['Weekly summary and ways to help without giving answers.']));
+route(/.*/, soonPage('Not found', 'no stage: this page does not exist', 'map', ['Use the dock at the bottom to get back.']));
+
+mountShell(document.getElementById('app')!);
